@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetMap - Network Topology Visualization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>NetMap - Network Topology Visualization</h1>
+            <p class="subtitle">Visualize your network infrastructure</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <label for="network-input">Network Range (CIDR):</label>
+                <input type="text" id="network-input" placeholder="192.168.1.0/24" value="192.168.1.0/24">
+                <button id="scan-btn" class="btn btn-primary">
+                    <span class="btn-icon">🔍</span> Scan Network
+                </button>
+                <button id="load-btn" class="btn btn-secondary">
+                    <span class="btn-icon">📂</span> Load Saved
+                </button>
+                <button id="save-btn" class="btn btn-secondary">
+                    <span class="btn-icon">💾</span> Save
+                </button>
+            </div>
+
+            <div class="control-group">
+                <label for="layout-select">Layout:</label>
+                <select id="layout-select">
+                    <option value="force">Force-Directed</option>
+                    <option value="hierarchical">Hierarchical</option>
+                    <option value="circular">Circular</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" id="physics-toggle" checked>
+                    Physics Simulation
+                </label>
+
+                <label>
+                    <input type="checkbox" id="labels-toggle" checked>
+                    Show Labels
+                </label>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div id="status-message">Ready to scan</div>
+            <div id="device-count">Devices: 0</div>
+        </div>
+
+        <!-- Network Visualization -->
+        <div id="network-container"></div>
+
+        <!-- Info Panel -->
+        <div id="info-panel" class="info-panel hidden">
+            <div class="info-header">
+                <h3>Device Information</h3>
+                <button id="close-info" class="btn-close">✕</button>
+            </div>
+            <div id="info-content"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <h4>Device Types</h4>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #FF6B6B;"></span>
+                <span>Router</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #4ECDC4;"></span>
+                <span>Switch</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #45B7D1;"></span>
+                <span>Server</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #96CEB4;"></span>
+                <span>Workstation</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color" style="background: #95A5A6;"></span>
+                <span>Unknown</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

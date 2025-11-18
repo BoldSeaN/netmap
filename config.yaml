@@ -1,0 +1,60 @@
+# NetMap Configuration
+server:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+
+scanning:
+  # Default network to scan (CIDR notation)
+  default_network: "192.168.1.0/24"
+
+  # Scan timeout in seconds
+  timeout: 300
+
+  # Scan interval for auto-refresh (seconds, 0 = disabled)
+  auto_refresh_interval: 300
+
+  # Max concurrent scans
+  max_concurrent_scans: 10
+
+  # Port scan range (common ports)
+  port_scan_enabled: true
+  common_ports: [22, 23, 80, 443, 3389, 8080, 8443]
+
+visualization:
+  # Layout algorithm: hierarchical, force, circular
+  default_layout: "force"
+
+  # Node colors by type
+  colors:
+    router: "#FF6B6B"
+    switch: "#4ECDC4"
+    server: "#45B7D1"
+    workstation: "#96CEB4"
+    unknown: "#95A5A6"
+
+  # Show labels by default
+  show_labels: true
+
+  # Physics simulation
+  physics_enabled: true
+
+monitoring:
+  # Enable status monitoring
+  enabled: true
+
+  # Ping interval (seconds)
+  ping_interval: 60
+
+  # Status check timeout
+  status_timeout: 5
+
+storage:
+  # Data directory
+  data_dir: "./data"
+
+  # Save topology automatically
+  auto_save: true
+
+  # Topology file name
+  topology_file: "topology_latest.json"
